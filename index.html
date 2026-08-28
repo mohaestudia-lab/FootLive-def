@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootLive - Resultados de Fútbol</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="icon">⚽</span>
+            <h1>FootLive</h1>
+        </div>
+        <div class="status-badge">
+            <span class="dot green"></span> En Directo
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h2>Resultados y Partidos de Hoy</h2>
+            <p>Sigue los marcadores en tiempo real de las mejores ligas.</p>
+        </section>
+
+        <section class="matches-section">
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterMatches('all')">Todos</button>
+                <button class="filter-btn" onclick="filterMatches('live')">🔴 En Vivo</button>
+                <button class="filter-btn" onclick="filterMatches('finished')">Finalizados</button>
+            </div>
+
+            <div id="matches-container" class="matches-grid">
+                <div class="loading">Cargando partidos...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FootLive. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
